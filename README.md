@@ -1,21 +1,36 @@
-Developed a robust deep learning-based Optical Character Recognition (OCR) system capable of identifying and classifying 47 different classes of handwritten alphanumeric characters (digits and both uppercase/lowercase letters) with high accuracy.                                                                                                                               Architected a custom Convolutional Neural Network (CNN) optimized for feature extraction from image data.
+# Breast Cancer Classification | ML Model Comparison
 
-Implemented a robust data preprocessing pipeline, including custom image transformations (handling 90-degree rotations and flipping) and normalization.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
 
-Applied regularization techniques, such as Dropout layers, to mitigate overfitting and enhance the model's ability to generalize to unseen data.
+A tabular supervised learning experiment comparing four classifiers on the Breast Cancer Wisconsin diagnostic dataset. The committed implementation is the disease-prediction notebook; the older README also mentioned handwriting OCR, but its code is not included here.
 
-Developed a visualization pipeline to display inference results, directly comparing model predictions against ground-truth labels.
+## Experiment design
 
+- Load the scikit-learn dataset; explore feature distributions, correlations and class balance.
+- Stratified 80/20 train/test split and training-fitted StandardScaler.
+- Logistic Regression, SVM, Random Forest and XGBoost.
+- Compare accuracy, precision, recall, F1 and confusion matrices.
 
-----------------------------------
-Overview: Engineered a complete machine learning pipeline to analyze structured medical data and predict the malignancy of breast cancer tumors based on cell characteristics. The project heavily prioritized diagnostic accuracy to minimize critical medical errors.
+## Recorded test results
 
-Key Features:
+| Model | Accuracy | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 98.25% | 98.61% | 98.61% | 98.61% |
+| SVM | 98.25% | 98.61% | 98.61% | 98.61% |
+| Random Forest | 95.61% | 95.89% | 97.22% | 96.55% |
+| XGBoost | 95.61% | 94.67% | 98.61% | 96.60% |
 
-Conducted comprehensive Exploratory Data Analysis (EDA), utilizing correlation heatmaps and boxplots to identify highly impactful medical features.
+## Reproduce the experiment
 
-Executed feature scaling using StandardScaler to ensure the optimal performance of distance-based algorithms like Support Vector Machines (SVM) and Logistic Regression.
+1. Clone this repository and open [`disease-prediction.ipynb`](disease-prediction.ipynb) in Jupyter or a hosted notebook environment.
+2. Install the dependencies (prefer a fresh virtual environment):
 
-Benchmarked four distinct classification algorithms (SVM, Random Forest, XGBoost, Logistic Regression), ultimately evaluating them based on the Recall metric to prioritize patient safety.
+   ```bash
+   pip install numpy pandas matplotlib seaborn scikit-learn xgboost jupyter
+   ```
+3. No external CSV is needed; the dataset is built into scikit-learn.
+4. Run the notebook from top to bottom.
 
-Utilized Confusion Matrices to evaluate the model's capacity to minimize False Negatives, a critical requirement in healthcare diagnostics. <br><strong style="color: var(--primary);"> Technologies:</strong> Python, Scikit-learn, XGBoost, Random Forest, SVM, Pandas, Seaborn.
+## Interpretation and limitations
+
+The dataset encodes benign as 1 and malignant as 0, so default binary precision/recall in this notebook refers to benign, not malignant sensitivity. Evaluate class-specific malignant recall before making medical claims. This is educational and not a clinical diagnostic tool.
